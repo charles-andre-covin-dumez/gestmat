@@ -18,3 +18,9 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+# Scripts perso de demarrage/arret en local (hors evaluation)
+/demarrer.bat
+/demarrer.ps1
+/arreter.bat
+/arreter.ps1
