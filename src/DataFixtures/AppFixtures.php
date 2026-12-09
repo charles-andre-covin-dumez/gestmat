@@ -4,13 +4,37 @@ namespace App\DataFixtures;
 
 use App\Entity\Categorie;
 use App\Entity\Materiel;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private readonly UserPasswordHasherInterface $hasher,
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
+        // Comptes de test : tous avec le mot de passe "motdepasse", haché avant
+        // d'être enregistré. Un tableau de rôles vide = simple élève (ROLE_USER
+        // est ajouté automatiquement par User::getRoles()).
+        $comptes = [
+            'admin@gestmat.fr' => ['ROLE_ADMIN'],
+            'gestion@gestmat.fr' => ['ROLE_GESTIONNAIRE'],
+            'eleve@gestmat.fr' => [],
+            'eleve2@gestmat.fr' => [],
+        ];
+        foreach ($comptes as $email => $roles) {
+            $user = new User();
+            $user->setEmail($email);
+            $user->setRoles($roles);
+            $user->setPassword($this->hasher->hashPassword($user, 'motdepasse'));
+            $manager->persist($user);
+        }
+
         $categories = [];
         foreach (['Ordinateurs portables', 'Vidéoprojecteurs', 'Caméras', 'Kits Arduino'] as $nom) {
             $categorie = new Categorie();
