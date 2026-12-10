@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prêter · GestMat{% endblock %}
+
+{% block body %}
+    <h1>Prêter un matériel</h1>
+
+    <p class="lead">
+        {{ materiel.reference }} · <strong>{{ materiel.nom }}</strong>
+        <br>
+        <small class="text-muted">Le prêt commence aujourd'hui, le {{ 'now'|date('d/m/Y') }}.</small>
+    </p>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Prêter</button>
+            <a href="{{ path('app_materiel_show', {id: materiel.id}) }}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}
