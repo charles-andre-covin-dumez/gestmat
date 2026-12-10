@@ -3,12 +3,12 @@
 {% block title %}Modifier {{ categorie.nom }} · GestMat{% endblock %}
 
 {% block body %}
-    <h1>Modifier la catégorie</h1>
+    <h1 class="mb-4">Modifier « {{ categorie.nom }} »</h1>
 
     {{ include('categorie/_form.html.twig', {'button_label': 'Enregistrer'}) }}
 
-    <div class="d-flex flex-wrap gap-2 mt-2">
-        <a href="{{ path('app_categorie_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
+    <div class="actions mt-3">
         {{ include('categorie/_delete_form.html.twig') }}
+        <a href="{{ path('app_categorie_index') }}" class="btn btn-link">Retour à la liste</a>
     </div>
 {% endblock %}

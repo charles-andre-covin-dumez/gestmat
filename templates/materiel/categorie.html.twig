@@ -6,18 +6,28 @@
     {% set nombre = categorie.materiels|length %}
 
     <h1>{{ categorie.nom }}</h1>
-    <p>{{ nombre }} matériel{{ nombre > 1 ? 's' }} dans cette catégorie.</p>
+    <p class="sous-titre">{{ nombre }} matériel{{ nombre > 1 ? 's' }} dans cette catégorie</p>
 
     {% if nombre > 0 %}
-        <ul class="list-group mb-3">
-            {% for materiel in categorie.materiels %}
-                <li class="list-group-item">
-                    <span class="text-muted me-2">{{ materiel.reference }}</span>
-                    <a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a>
-                </li>
-            {% endfor %}
-        </ul>
+        <div class="table-responsive mb-3">
+            <table class="table table-gm table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Nom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for materiel in categorie.materiels %}
+                        <tr>
+                            <td class="ref">{{ materiel.reference }}</td>
+                            <td><a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     {% endif %}
 
-    <a href="{{ path('app_materiel_index') }}" class="btn btn-outline-secondary">Retour au catalogue</a>
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-link px-0">Retour au catalogue</a>
 {% endblock %}

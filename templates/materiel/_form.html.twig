@@ -1,5 +1,10 @@
-{{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
-    {{ form_widget(form) }}
-    <button type="submit" class="btn btn-primary">{{ bouton }}</button>
-    <a href="{{ annuler }}" class="btn btn-outline-secondary">Annuler</a>
-{{ form_end(form) }}
+{# Fragment partagé par l'ajout et la modification #}
+<div class="panneau" style="max-width: 40rem">
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <div class="actions mt-2">
+            <button type="submit" class="btn btn-primary">{{ bouton }}</button>
+            <a href="{{ annuler }}" class="btn btn-link">Annuler</a>
+        </div>
+    {{ form_end(form) }}
+</div>

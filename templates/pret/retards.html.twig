@@ -6,38 +6,38 @@
     <h1>Prêts en retard</h1>
 
     {% if prets is empty %}
-        <div class="alert alert-success">Aucun prêt en retard.</div>
+        <p class="sous-titre">Aucun prêt en retard.</p>
     {% else %}
-        <p>{{ prets|length }} prêt{{ prets|length > 1 ? 's' }} en retard, du plus ancien au plus récent.</p>
+        <p class="sous-titre">{{ prets|length }} prêt{{ prets|length > 1 ? 's' }} en retard</p>
 
-        <table class="table table-striped align-middle">
-            <thead>
-                <tr>
-                    <th>Référence</th>
-                    <th>Matériel</th>
-                    <th>Emprunteur</th>
-                    <th>Début</th>
-                    <th>Retour prévu</th>
-                    <th>Retard</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for pret in prets %}
+        <div class="table-responsive">
+            <table class="table table-gm table-hover align-middle">
+                <thead>
                     <tr>
-                        <td>{{ pret.materiel.reference }}</td>
-                        {# Le lien mène au détail, où se trouve le bouton « Enregistrer le retour » #}
-                        <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.nom }}</a></td>
-                        <td>{{ pret.emprunteur.email }}</td>
-                        <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
-                        <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
-                        <td>
-                            <span class="badge text-bg-danger">
-                                {{ pret.joursDeRetard }} jour{{ pret.joursDeRetard > 1 ? 's' }}
-                            </span>
-                        </td>
+                        <th>Référence</th>
+                        <th>Matériel</th>
+                        <th>Emprunteur</th>
+                        <th>Début</th>
+                        <th>Retour prévu</th>
+                        <th>Retard</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {% for pret in prets %}
+                        <tr>
+                            <td class="ref">{{ pret.materiel.reference }}</td>
+                            {# Le lien mène au détail, où se trouve le bouton « Enregistrer le retour » #}
+                            <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.nom }}</a></td>
+                            <td>{{ pret.emprunteur.email }}</td>
+                            <td class="date">{{ pret.dateDebut|date('d/m/Y') }}</td>
+                            <td class="date">{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                            <td>
+                                <span class="etat etat-retard">{{ pret.joursDeRetard }} jour{{ pret.joursDeRetard > 1 ? 's' }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     {% endif %}
 {% endblock %}

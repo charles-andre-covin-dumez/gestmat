@@ -3,7 +3,8 @@
 {% block title %}Modifier {{ materiel.nom }} · GestMat{% endblock %}
 
 {% block body %}
-    <h1>Modifier « {{ materiel.nom }} »</h1>
+    <p class="ref text-secondary mb-1">{{ materiel.reference }}</p>
+    <h1 class="mb-4">Modifier « {{ materiel.nom }} »</h1>
 
     {{ include('materiel/_form.html.twig', {bouton: 'Enregistrer', annuler: path('app_materiel_show', {id: materiel.id})}) }}
 {% endblock %}

@@ -3,9 +3,9 @@
 {% block title %}Nouvelle catégorie · GestMat{% endblock %}
 
 {% block body %}
-    <h1>Nouvelle catégorie</h1>
+    <h1 class="mb-4">Nouvelle catégorie</h1>
 
     {{ include('categorie/_form.html.twig') }}
 
-    <a href="{{ path('app_categorie_index') }}" class="btn btn-outline-secondary mt-2">Retour à la liste</a>
+    <a href="{{ path('app_categorie_index') }}" class="btn btn-link px-0 mt-3">Retour à la liste</a>
 {% endblock %}

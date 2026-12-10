@@ -3,24 +3,16 @@
 {% block title %}{{ categorie.nom }} · GestMat{% endblock %}
 
 {% block body %}
-    <h1>Catégorie « {{ categorie.nom }} »</h1>
+    {% set nombre = categorie.materiels|length %}
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th class="w-25">Id</th>
-                <td>{{ categorie.id }}</td>
-            </tr>
-            <tr>
-                <th>Nom</th>
-                <td>{{ categorie.nom }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <h1>{{ categorie.nom }}</h1>
+    <p class="sous-titre">
+        <a href="{{ path('app_materiel_categorie', {id: categorie.id}) }}">{{ nombre }} matériel{{ nombre > 1 ? 's' }}</a>
+    </p>
 
-    <div class="d-flex flex-wrap gap-2">
-        <a href="{{ path('app_categorie_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
-        <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-primary">Modifier</a>
+    <div class="actions">
+        <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-outline-secondary">Modifier</a>
         {{ include('categorie/_delete_form.html.twig') }}
+        <a href="{{ path('app_categorie_index') }}" class="btn btn-link">Retour à la liste</a>
     </div>
 {% endblock %}

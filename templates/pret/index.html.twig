@@ -3,40 +3,42 @@
 {% block title %}Mes prêts · GestMat{% endblock %}
 
 {% block body %}
-    <h1>Mes prêts</h1>
+    <h1 class="mb-4">Mes prêts</h1>
 
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Référence</th>
-                <th>Matériel</th>
-                <th>Début</th>
-                <th>Retour prévu</th>
-                <th>État</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for pret in prets %}
-                <tr>
-                    <td>{{ pret.materiel.reference }}</td>
-                    <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.nom }}</a></td>
-                    <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
-                    <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
-                    <td>
-                        {% if pret.estEnRetard %}
-                            <span class="badge text-bg-danger">En retard ({{ pret.joursDeRetard }} j)</span>
-                        {% elseif pret.estEnCours %}
-                            <span class="badge text-bg-warning">En cours</span>
-                        {% else %}
-                            <span class="badge text-bg-secondary">Rendu le {{ pret.dateRetour|date('d/m/Y') }}</span>
-                        {% endif %}
-                    </td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="5" class="text-center text-muted">Vous n'avez aucun prêt.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    {% if prets is empty %}
+        <p>Vous n'avez aucun prêt.</p>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-gm align-middle">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Matériel</th>
+                        <th>Début</th>
+                        <th>Retour prévu</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pret in prets %}
+                        <tr>
+                            <td class="ref">{{ pret.materiel.reference }}</td>
+                            <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.nom }}</a></td>
+                            <td class="date">{{ pret.dateDebut|date('d/m/Y') }}</td>
+                            <td class="date">{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                            <td>
+                                {% if pret.estEnRetard %}
+                                    <span class="etat etat-retard">En retard ({{ pret.joursDeRetard }} j)</span>
+                                {% elseif pret.estEnCours %}
+                                    <span class="etat etat-emprunte">En cours</span>
+                                {% else %}
+                                    <span class="etat etat-rendu">Rendu le {{ pret.dateRetour|date('d/m/Y') }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
 {% endblock %}

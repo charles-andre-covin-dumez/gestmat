@@ -5,15 +5,16 @@
 {% block body %}
     <h1>Prêt de matériel</h1>
 
-    <p class="lead">
-        Le lycée met à disposition <strong>{{ nbMateriels }}</strong> matériel{{ nbMateriels > 1 ? 's' }}.
-        <br>
-        {% if nbPretsEnCours == 0 %}
-            Aucun prêt en cours.
-        {% else %}
-            <strong>{{ nbPretsEnCours }}</strong> prêt{{ nbPretsEnCours > 1 ? 's' }} en cours.
-        {% endif %}
-    </p>
+    <div class="chiffres">
+        <div>
+            <span class="nombre">{{ nbMateriels }}</span>
+            <span class="libelle">matériel{{ nbMateriels > 1 ? 's' }} au catalogue</span>
+        </div>
+        <div>
+            <span class="nombre">{{ nbPretsEnCours }}</span>
+            <span class="libelle">prêt{{ nbPretsEnCours > 1 ? 's' }} en cours</span>
+        </div>
+    </div>
 
     <a href="{{ path('app_materiel_index') }}" class="btn btn-primary">Voir le catalogue</a>
 {% endblock %}

@@ -3,19 +3,17 @@
 {% block title %}Prêter · GestMat{% endblock %}
 
 {% block body %}
-    <h1>Prêter un matériel</h1>
+    <p class="ref text-secondary mb-1">{{ materiel.reference }}</p>
+    <h1>Prêter « {{ materiel.nom }} »</h1>
+    <p class="sous-titre">Début du prêt : <span class="date">{{ 'now'|date('d/m/Y') }}</span></p>
 
-    <p class="lead">
-        {{ materiel.reference }} · <strong>{{ materiel.nom }}</strong>
-        <br>
-        <small class="text-muted">Le prêt commence aujourd'hui, le {{ 'now'|date('d/m/Y') }}.</small>
-    </p>
-
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Prêter</button>
-            <a href="{{ path('app_materiel_show', {id: materiel.id}) }}" class="btn btn-outline-secondary">Annuler</a>
-        </div>
-    {{ form_end(form) }}
+    <div class="panneau" style="max-width: 32rem">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <div class="actions mt-2">
+                <button type="submit" class="btn btn-primary">Prêter</button>
+                <a href="{{ path('app_materiel_show', {id: materiel.id}) }}" class="btn btn-link">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

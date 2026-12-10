@@ -1,41 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Connexion{% endblock %}
+{% block title %}Connexion · GestMat{% endblock %}
 
 {% block body %}
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <form method="post">
-                {# Le message d'erreur est traduit par le domaine "security" de Symfony,
-                   qui existe déjà en français (ex. « Identifiants invalides. ») #}
-                {% if error %}
-                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                {% endif %}
+    <div style="max-width: 24rem">
+        <h1 class="mb-4">Connexion</h1>
 
-                {% if app.user %}
-                    <div class="alert alert-info">
-                        Vous êtes connecté en tant que {{ app.user.userIdentifier }}.
-                        <a href="{{ logout_path() }}">Déconnexion</a>
-                    </div>
-                {% endif %}
+        {# Le message d'erreur est traduit par le domaine "security" de Symfony,
+           qui existe déjà en français (ex. « Identifiants invalides. ») #}
+        {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
 
-                <h1 class="h3 mb-3">Connexion</h1>
+        {% if app.user %}
+            <div class="alert alert-info">
+                Connecté en tant que {{ app.user.userIdentifier }}.
+                <a href="{{ logout_path() }}">Déconnexion</a>
+            </div>
+        {% endif %}
 
-                <div class="mb-3">
-                    <label for="username" class="form-label">Adresse e-mail</label>
-                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-                </div>
+        <form method="post" class="panneau">
+            <div class="mb-3">
+                <label for="username" class="form-label">Adresse e-mail</label>
+                <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
+            </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Mot de passe</label>
-                    <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-                </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+            </div>
 
-                {# Jeton CSRF : prouve que le formulaire vient bien de notre site #}
-                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+            {# Jeton CSRF : prouve que le formulaire vient bien de notre site #}
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
-                <button class="btn btn-primary w-100" type="submit">Se connecter</button>
-            </form>
-        </div>
+            <button class="btn btn-primary w-100" type="submit">Se connecter</button>
+        </form>
     </div>
 {% endblock %}
