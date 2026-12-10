@@ -35,6 +35,7 @@
                 <th>Référence</th>
                 <th>Nom</th>
                 <th>Catégorie</th>
+                <th>État</th>
             </tr>
         </thead>
         <tbody>
@@ -43,10 +44,17 @@
                     <td>{{ materiel.reference }}</td>
                     <td><a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a></td>
                     <td><a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a></td>
+                    <td>
+                        {% if materiel.estDisponible %}
+                            <span class="badge text-bg-success">Disponible</span>
+                        {% else %}
+                            <span class="badge text-bg-warning">Emprunté</span>
+                        {% endif %}
+                    </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="3" class="text-center text-muted">Aucun matériel trouvé.</td>
+                    <td colspan="4" class="text-center text-muted">Aucun matériel trouvé.</td>
                 </tr>
             {% endfor %}
         </tbody>
