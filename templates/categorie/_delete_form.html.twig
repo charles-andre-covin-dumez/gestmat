@@ -1,4 +1,13 @@
-<form method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
-    <button class="btn btn-danger">Supprimer</button>
-</form>
+{# Une catégorie qui contient du matériel ne peut pas être supprimée : le bouton
+   est alors désactivé et explique pourquoi. Le contrôleur refuse aussi de son
+   côté, au cas où la requête serait envoyée quand même. #}
+{% if categorie.materiels is empty %}
+    <form method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+        <button class="btn btn-danger">Supprimer</button>
+    </form>
+{% else %}
+    <span class="d-inline-block" tabindex="0" title="Cette catégorie contient {{ categorie.materiels|length }} matériel{{ categorie.materiels|length > 1 ? 's' }} : elle ne peut pas être supprimée.">
+        <button class="btn btn-danger" disabled>Supprimer</button>
+    </span>
+{% endif %}

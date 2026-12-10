@@ -79,12 +79,35 @@ final class CategorieController extends AbstractController
     #[Route('/{id}', name: 'app_categorie_delete', methods: ['POST'])]
     public function delete(Request $request, Categorie $categorie, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($categorie);
-            $entityManager->flush();
+        if (!$this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('danger', 'Jeton de sécurité invalide : la catégorie n\'a pas été supprimée.');
 
-            $this->addFlash('success', 'La catégorie a été supprimée.');
+            return $this->redirectToRoute('app_categorie_show', ['id' => $categorie->getId()], Response::HTTP_SEE_OTHER);
         }
+
+        // Une catégorie qui contient encore du matériel ne peut pas être supprimée :
+        // la base le refuserait (clé étrangère) et on afficherait une erreur 500.
+        // On refuse donc proprement, sans rien supprimer en cascade.
+        $nbMateriels = $categorie->getMateriels()->count();
+        if ($nbMateriels > 0) {
+            $pluriel = $nbMateriels > 1;
+            $this->addFlash('danger', sprintf(
+                'Impossible de supprimer la catégorie « %s » : elle contient encore %d matériel%s. Supprimez-%s ou changez-%s de catégorie d\'abord.',
+                $categorie->getNom(),
+                $nbMateriels,
+                $pluriel ? 's' : '',
+                $pluriel ? 'les' : 'le',
+                $pluriel ? 'les' : 'le',
+            ));
+
+            return $this->redirectToRoute('app_categorie_show', ['id' => $categorie->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        $nom = $categorie->getNom();
+        $entityManager->remove($categorie);
+        $entityManager->flush();
+
+        $this->addFlash('success', sprintf('La catégorie « %s » a été supprimée.', $nom));
 
         return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
     }
