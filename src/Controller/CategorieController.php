@@ -10,7 +10,11 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+// Toutes les pages des catégories sont réservées aux administrateurs :
+// posé sur la classe, l'attribut s'applique à chacune de ses actions.
+#[IsGranted('ROLE_ADMIN')]
 #[Route('/categorie')]
 final class CategorieController extends AbstractController
 {

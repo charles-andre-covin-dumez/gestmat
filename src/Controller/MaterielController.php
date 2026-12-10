@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/materiels')]
 class MaterielController extends AbstractController
@@ -26,6 +27,8 @@ class MaterielController extends AbstractController
         ]);
     }
 
+    // Gestion du matériel : réservée aux gestionnaires (et donc aux admins, par héritage)
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     #[Route('/nouveau', name: 'app_materiel_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -55,6 +58,7 @@ class MaterielController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     #[Route('/{id}/modifier', name: 'app_materiel_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Materiel $materiel, EntityManagerInterface $entityManager): Response
     {
@@ -75,6 +79,7 @@ class MaterielController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     #[Route('/{id}/supprimer', name: 'app_materiel_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Materiel $materiel, EntityManagerInterface $entityManager): Response
     {
