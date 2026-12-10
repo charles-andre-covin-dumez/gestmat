@@ -28,10 +28,12 @@
 
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ path('app_materiel_index') }}" class="btn btn-outline-secondary">Retour au catalogue</a>
-        <a href="{{ path('app_materiel_edit', {id: materiel.id}) }}" class="btn btn-primary">Modifier</a>
-        <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}" onsubmit="return confirm('Supprimer ce matériel ?');">
-            <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ materiel.id) }}">
-            <button type="submit" class="btn btn-danger">Supprimer</button>
-        </form>
+        {% if is_granted('ROLE_GESTIONNAIRE') %}
+            <a href="{{ path('app_materiel_edit', {id: materiel.id}) }}" class="btn btn-primary">Modifier</a>
+            <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}" onsubmit="return confirm('Supprimer ce matériel ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ materiel.id) }}">
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+        {% endif %}
     </div>
 {% endblock %}

@@ -5,7 +5,9 @@
 {% block body %}
     <div class="d-flex justify-content-between align-items-center">
         <h1>Catalogue du matériel</h1>
-        <a href="{{ path('app_materiel_new') }}" class="btn btn-success">Ajouter un matériel</a>
+        {% if is_granted('ROLE_GESTIONNAIRE') %}
+            <a href="{{ path('app_materiel_new') }}" class="btn btn-success">Ajouter un matériel</a>
+        {% endif %}
     </div>
 
     <form method="get" action="{{ path('app_materiel_index') }}" class="row g-2 my-3">
