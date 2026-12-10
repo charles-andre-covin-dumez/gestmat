@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Categorie;
 use App\Entity\Materiel;
+use App\Entity\Pret;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -27,12 +28,14 @@ class AppFixtures extends Fixture
             'eleve@gestmat.fr' => [],
             'eleve2@gestmat.fr' => [],
         ];
+        $users = [];
         foreach ($comptes as $email => $roles) {
             $user = new User();
             $user->setEmail($email);
             $user->setRoles($roles);
             $user->setPassword($this->hasher->hashPassword($user, 'motdepasse'));
             $manager->persist($user);
+            $users[$email] = $user;
         }
 
         $categories = [];
@@ -58,6 +61,7 @@ class AppFixtures extends Fixture
             ['Kit Arduino Mega Robotique', 'Kits Arduino', null, null],
         ];
 
+        $materielsParRef = [];
         foreach ($materiels as $i => [$nom, $nomCategorie, $description, $date]) {
             $materiel = new Materiel();
             $materiel->setNom($nom);
@@ -66,6 +70,26 @@ class AppFixtures extends Fixture
             $materiel->setDateAchat($date ? new \DateTimeImmutable($date) : null);
             $materiel->setCategorie($categories[$nomCategorie]);
             $manager->persist($materiel);
+            $materielsParRef[$materiel->getReference()] = $materiel;
+        }
+
+        // Trois prêts : un rendu, un en cours, un en retard. Les dates sont
+        // relatives à aujourd'hui pour que ces trois cas restent vrais quel
+        // que soit le jour où les fixtures sont chargées.
+        $prets = [
+            // [référence, emprunteur, début, retour prévu, retour réel]
+            'rendu' => ['MAT-0005', 'eleve2@gestmat.fr', '-20 days', '-13 days', '-14 days'],
+            'en cours' => ['MAT-0001', 'eleve@gestmat.fr', '-3 days', '+4 days', null],
+            'en retard' => ['MAT-0008', 'eleve@gestmat.fr', '-15 days', '-5 days', null],
+        ];
+        foreach ($prets as [$reference, $email, $debut, $retourPrevu, $retour]) {
+            $pret = new Pret();
+            $pret->setMateriel($materielsParRef[$reference]);
+            $pret->setEmprunteur($users[$email]);
+            $pret->setDateDebut(new \DateTimeImmutable('today '.$debut));
+            $pret->setDateRetourPrevue(new \DateTimeImmutable('today '.$retourPrevu));
+            $pret->setDateRetour($retour ? new \DateTimeImmutable('today '.$retour) : null);
+            $manager->persist($pret);
         }
 
         $manager->flush();
