@@ -35,4 +35,26 @@ class PretRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Tous les prêts en retard (non rendus, date de retour prévue passée),
+     * les plus en retard d'abord, avec matériel et emprunteur en une requête.
+     * Même règle que Pret::estEnRetard(), mais appliquée par la base.
+     *
+     * @return Pret[]
+     */
+    public function findEnRetard(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->innerJoin('p.materiel', 'm')
+            ->addSelect('m')
+            ->innerJoin('p.emprunteur', 'u')
+            ->addSelect('u')
+            ->andWhere('p.dateRetour IS NULL')
+            ->andWhere('p.dateRetourPrevue < :aujourdhui')
+            ->setParameter('aujourdhui', new \DateTimeImmutable('today'), 'date_immutable')
+            ->orderBy('p.dateRetourPrevue', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

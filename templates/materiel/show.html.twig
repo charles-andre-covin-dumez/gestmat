@@ -65,7 +65,9 @@
                             <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
                             <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
                             <td>
-                                {% if pret.estEnCours %}
+                                {% if pret.estEnRetard %}
+                                    <span class="badge text-bg-danger">En retard ({{ pret.joursDeRetard }} j)</span>
+                                {% elseif pret.estEnCours %}
                                     <span class="badge text-bg-warning">En cours</span>
                                 {% else %}
                                     {{ pret.dateRetour|date('d/m/Y') }}

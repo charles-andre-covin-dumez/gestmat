@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Retards · GestMat{% endblock %}
+
+{% block body %}
+    <h1>Prêts en retard</h1>
+
+    {% if prets is empty %}
+        <div class="alert alert-success">Aucun prêt en retard.</div>
+    {% else %}
+        <p>{{ prets|length }} prêt{{ prets|length > 1 ? 's' }} en retard, du plus ancien au plus récent.</p>
+
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Matériel</th>
+                    <th>Emprunteur</th>
+                    <th>Début</th>
+                    <th>Retour prévu</th>
+                    <th>Retard</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pret in prets %}
+                    <tr>
+                        <td>{{ pret.materiel.reference }}</td>
+                        {# Le lien mène au détail, où se trouve le bouton « Enregistrer le retour » #}
+                        <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.nom }}</a></td>
+                        <td>{{ pret.emprunteur.email }}</td>
+                        <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                        <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                        <td>
+                            <span class="badge text-bg-danger">
+                                {{ pret.joursDeRetard }} jour{{ pret.joursDeRetard > 1 ? 's' }}
+                            </span>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

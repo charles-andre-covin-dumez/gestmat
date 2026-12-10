@@ -113,4 +113,27 @@ class Pret
     {
         return null === $this->dateRetour;
     }
+
+    /**
+     * En retard : pas encore rendu alors que la date de retour prévue est passée.
+     * Le jour même de la date prévue, le prêt n'est pas encore en retard.
+     */
+    public function estEnRetard(): bool
+    {
+        return $this->estEnCours()
+            && null !== $this->dateRetourPrevue
+            && $this->dateRetourPrevue < new \DateTimeImmutable('today');
+    }
+
+    /**
+     * Nombre de jours de retard (0 si le prêt n'est pas en retard).
+     */
+    public function getJoursDeRetard(): int
+    {
+        if (!$this->estEnRetard()) {
+            return 0;
+        }
+
+        return $this->dateRetourPrevue->diff(new \DateTimeImmutable('today'))->days;
+    }
 }
