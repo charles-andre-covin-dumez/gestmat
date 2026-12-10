@@ -7,6 +7,12 @@
 
     <p class="lead">
         Le lycée met à disposition <strong>{{ nbMateriels }}</strong> matériel{{ nbMateriels > 1 ? 's' }}.
+        <br>
+        {% if nbPretsEnCours == 0 %}
+            Aucun prêt en cours.
+        {% else %}
+            <strong>{{ nbPretsEnCours }}</strong> prêt{{ nbPretsEnCours > 1 ? 's' }} en cours.
+        {% endif %}
     </p>
 
     <a href="{{ path('app_materiel_index') }}" class="btn btn-primary">Voir le catalogue</a>
