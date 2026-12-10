@@ -4,7 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Materiel;
 use App\Entity\Pret;
+use App\Entity\User;
 use App\Form\PretType;
+use App\Repository\PretRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,6 +16,23 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class PretController extends AbstractController
 {
+    /**
+     * « Mes prêts » : chaque utilisateur connecté ne voit que ses propres prêts.
+     * Le filtre se fait sur l'utilisateur de la session, jamais sur un paramètre
+     * de l'URL : impossible donc de consulter les prêts de quelqu'un d'autre.
+     */
+    #[IsGranted('ROLE_USER')]
+    #[Route('/prets', name: 'app_pret_index', methods: ['GET'])]
+    public function index(PretRepository $pretRepository): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        return $this->render('pret/index.html.twig', [
+            'prets' => $pretRepository->findDeEmprunteur($user),
+        ]);
+    }
+
     #[IsGranted('ROLE_GESTIONNAIRE')]
     #[Route('/materiels/{id}/preter', name: 'app_pret_new', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function new(Request $request, Materiel $materiel, EntityManagerInterface $entityManager): Response
