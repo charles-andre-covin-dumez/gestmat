@@ -55,4 +55,33 @@ class PretController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    /**
+     * Enregistre le retour d'un prêt : la date de retour devient la date du jour.
+     * POST uniquement + jeton CSRF, car l'action modifie des données.
+     */
+    #[IsGranted('ROLE_GESTIONNAIRE')]
+    #[Route('/prets/{id}/retour', name: 'app_pret_retour', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function retour(Request $request, Pret $pret, EntityManagerInterface $entityManager): Response
+    {
+        $materiel = $pret->getMateriel();
+
+        if (!$this->isCsrfTokenValid('retour'.$pret->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('danger', 'Jeton de sécurité invalide : le retour n\'a pas été enregistré.');
+        } elseif (!$pret->estEnCours()) {
+            // Double clic, ou deux gestionnaires en même temps : on ne réécrit pas la date
+            $this->addFlash('warning', 'Ce prêt a déjà été rendu.');
+        } else {
+            $pret->setDateRetour(new \DateTimeImmutable('today'));
+            $entityManager->flush();
+
+            $this->addFlash('success', sprintf(
+                'Retour du matériel « %s » enregistré (emprunté par %s).',
+                $materiel->getNom(),
+                $pret->getEmprunteur()->getEmail(),
+            ));
+        }
+
+        return $this->redirectToRoute('app_materiel_show', ['id' => $materiel->getId()]);
+    }
 }

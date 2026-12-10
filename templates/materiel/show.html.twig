@@ -39,4 +39,50 @@
             </form>
         {% endif %}
     </div>
+
+    {# Historique des prêts : réservé aux gestionnaires (et admins) #}
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+        <h2 class="h4 mt-5">Historique des prêts</h2>
+
+        {% if materiel.prets is empty %}
+            <p class="text-muted">Ce matériel n'a jamais été prêté.</p>
+        {% else %}
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Emprunteur</th>
+                        <th>Début</th>
+                        <th>Retour prévu</th>
+                        <th>Retour</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {# getPrets() est déjà trié du plus récent au plus ancien (OrderBy dans Materiel) #}
+                    {% for pret in materiel.prets %}
+                        <tr>
+                            <td>{{ pret.emprunteur.email }}</td>
+                            <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                            <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                            <td>
+                                {% if pret.estEnCours %}
+                                    <span class="badge text-bg-warning">En cours</span>
+                                {% else %}
+                                    {{ pret.dateRetour|date('d/m/Y') }}
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                {% if pret.estEnCours %}
+                                    <form method="post" action="{{ path('app_pret_retour', {id: pret.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ pret.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Enregistrer le retour</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
 {% endblock %}
