@@ -128,6 +128,21 @@ class Materiel
         return $this->prets;
     }
 
+    /**
+     * Un matériel est disponible si aucun de ses prêts n'est en cours,
+     * c'est-à-dire sans date de retour.
+     */
+    public function estDisponible(): bool
+    {
+        foreach ($this->prets as $pret) {
+            if ($pret->estEnCours()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function addPret(Pret $pret): static
     {
         if (!$this->prets->contains($pret)) {
